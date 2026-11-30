@@ -49,9 +49,9 @@ while True:
         break
 
 #192.168.5.172
-for port in range(5040,5042):
+for port in range(20,1025):
     p =  IP(dst=ip) / TCP(dport=port, flags="S")
-    ans = sr1(p, timeout=2, verbose=0)
+    ans = sr1(p, timeout=1, verbose=0)
     if ans and TCP in ans and ans[TCP].flags.S and ans[TCP].flags.A:
         print(port, "is open")
 
